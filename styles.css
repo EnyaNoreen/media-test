@@ -1,0 +1,102 @@
+* { box-sizing: border-box; }
+
+:root {
+  color-scheme: light;
+  --ink: #24221f;
+  --muted: #716d66;
+  --paper: #f5f2ec;
+  --panel: #fffefa;
+  --line: #e5dfd4;
+  --accent: #6d4f35;
+  --good: #287348;
+  --bad: #a33b32;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.55;
+}
+
+.site-header, main, footer {
+  width: min(100% - 36px, 1000px);
+  margin-inline: auto;
+}
+
+.site-header { padding: 52px 0 28px; }
+.eyebrow {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font: 700 0.72rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+}
+h1 { margin: 0; font-size: clamp(2.2rem, 6vw, 3.8rem); line-height: 1.05; }
+h2 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.intro { max-width: 650px; color: var(--muted); font-size: 1.1rem; }
+
+main { display: grid; gap: 22px; padding-bottom: 36px; }
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(18px, 3vw, 28px);
+  box-shadow: 0 5px 20px rgb(40 30 20 / 4%);
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.status {
+  color: var(--muted);
+  font: 600 0.78rem system-ui, sans-serif;
+  text-align: right;
+}
+.status.ok { color: var(--good); }
+.status.error { color: var(--bad); }
+
+.image-layout {
+  display: grid;
+  grid-template-columns: minmax(150px, 0.65fr) minmax(0, 1.6fr);
+  gap: 24px;
+  align-items: start;
+}
+figure { margin: 0; min-width: 0; }
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 7px;
+  background: #eee9df;
+  border: 1px solid var(--line);
+}
+.thumbnail { max-width: 260px; }
+.large-image { max-height: 680px; object-fit: contain; }
+figcaption, .hint {
+  color: var(--muted);
+  font: 0.84rem/1.5 system-ui, sans-serif;
+  margin-top: 9px;
+}
+.hint { margin-bottom: 0; }
+.track-title { font-weight: 700; font-size: 1.15rem; }
+audio { display: block; width: 100%; margin: 18px 0 8px; }
+.instructions ul { padding-left: 22px; }
+code {
+  background: #f0ece4;
+  border-radius: 4px;
+  padding: 2px 5px;
+  overflow-wrap: anywhere;
+  font-size: 0.88em;
+}
+footer { color: var(--muted); font: 0.8rem system-ui, sans-serif; padding: 0 0 32px; }
+
+@media (max-width: 620px) {
+  .image-layout { grid-template-columns: 1fr; }
+  .thumbnail { max-width: 220px; }
+  .section-heading { align-items: flex-start; flex-direction: column; }
+  .status { text-align: left; }
+}

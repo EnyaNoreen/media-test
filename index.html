@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A small test page for the online museum's image and audio files.">
+  <title>Online Museum — Media Test</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <p class="eyebrow">ONLINE ART &amp; MUSIC MUSEUM</p>
+    <h1>Media playback test</h1>
+    <p class="intro">A simple test of the public image and audio files hosted with this website.</p>
+  </header>
+
+  <main>
+    <section class="panel" aria-labelledby="painting-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">IMAGE TEST</p>
+          <h2 id="painting-heading">Painting</h2>
+        </div>
+        <span class="status" id="image-status" role="status">Waiting for image…</span>
+      </div>
+
+      <div class="image-layout">
+        <figure class="thumbnail-figure">
+          <img id="painting-thumbnail" src="assets/images/test-thumbnail.jpg"
+               alt="Painting thumbnail — replace with your artwork"
+               class="thumbnail">
+          <figcaption>Thumbnail image (used in search results)</figcaption>
+        </figure>
+
+        <figure class="large-figure">
+          <a id="large-image-link" href="assets/images/test-original.jpg" target="_blank" rel="noopener">
+            <img id="painting-original" src="assets/images/test-original.jpg"
+                 alt="Full-size painting — replace with your artwork" class="large-image">
+          </a>
+          <figcaption>Large image (click to open the original in a new tab)</figcaption>
+        </figure>
+      </div>
+      <p class="hint">The thumbnail and large image are separate files. Keep the original aspect ratio; do not stretch the artwork.</p>
+    </section>
+
+    <section class="panel" aria-labelledby="audio-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">AUDIO TEST</p>
+          <h2 id="audio-heading">Musical piece</h2>
+        </div>
+        <span class="status" id="audio-status" role="status">Waiting for audio…</span>
+      </div>
+
+      <p class="track-title" id="track-title">Test recording — replace this title</p>
+      <audio id="audio-player" controls preload="metadata">
+        <source src="assets/audio/test-recording.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+      </audio>
+      <p class="hint">Try Play, Pause, and dragging the progress bar to test seeking.</p>
+    </section>
+
+    <section class="panel instructions" aria-labelledby="instructions-heading">
+      <p class="eyebrow">UPLOAD CHECKLIST</p>
+      <h2 id="instructions-heading">Files expected by this test page</h2>
+      <ul>
+        <li><code>assets/images/test-thumbnail.jpg</code></li>
+        <li><code>assets/images/test-original.jpg</code></li>
+        <li><code>assets/audio/test-recording.mp3</code></li>
+      </ul>
+      <p>Use these exact filenames, or edit the file paths in <code>index.html</code>. File and folder names are case-sensitive on GitHub Pages.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Media test site · No database or backend required</p>
+  </footer>
+</body>
+</html>
